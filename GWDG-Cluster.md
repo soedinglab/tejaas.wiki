@@ -1,4 +1,4 @@
-The following instructions assume that you have a working version of Python v3.4 or higher installed in your `$HOME` directory. If not, you can install it using [Miniconda](https://conda.io/miniconda.html). 
+The following instructions assume that you have a working version of Python v3.4 or higher installed in your `$HOME` directory. We strongly recommend using [Miniconda](https://conda.io/miniconda.html) for the Python installation.
 
 1. (Optional) Uninstall mpi4py if you already have it installed.
 ```
