@@ -1,5 +1,5 @@
 * [Home](https://github.com/soedinglab/tejaas/wiki)
 * [Getting Started](https://github.com/soedinglab/tejaas/wiki/Getting-Started)
     * [GWDG Cluster](https://github.com/soedinglab/tejaas/wiki/GWDG-Cluster)
-    * [Minion2](https://github.com/soedinglab/tejaas/wiki/GWDG-Cluster-at-MPIBPC)
+    * [Minion2](https://github.com/soedinglab/tejaas/wiki/Minion2)
 * [How to Use](https://github.com/soedinglab/tejaas/wiki/How-to-Use)
