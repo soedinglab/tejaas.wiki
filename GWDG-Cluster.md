@@ -1,21 +1,23 @@
-1. (Optional) Uninstall mpi4py if you already have it installed
+The following instructions assume that you have a working version of Python v3.4 or higher installed in your `$HOME` directory. If not, you can install it using [Miniconda](https://conda.io/miniconda.html). 
+
+1. (Optional) Uninstall mpi4py if you already have it installed.
 ```
 source activate {envname}
 pip uninstall mpi4py
 conda remove mpi4py
 ```
-2. Load the modules
+2. Load the required modules.
 ```
 module load intel/compiler/64/2017/17.0.2
 module load intel/mkl/64/2017/2.174
 module load openmpi/intel/64/1.10.7
 ```
-3. Change to your python environment and install mpi4py (so that it will now link to openmpi and mkl)
+3. Change to your python environment and install mpi4py. Make sure that it is installed after loading the above modules, so that mpi4py will be linked to openmpi and mkl.
 ```
 source activate {envname}
 conda install mpi4py
 ```
-4. Install other required packages
+4. Install other required packages.
 ```
 conda install numpy scipy sqlite
 ```
