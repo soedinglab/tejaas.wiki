@@ -15,20 +15,24 @@ module load openmpi/intel/64/1.10.7
 source activate {envname}
 conda install mpi4py
 ```
-4. Compile the `C` libraries.
+4. Install other required packages
+```
+conda install numpy scipy sqlite
+```
+5. Compile the `C` libraries.
 ```
 cd lib
 make clean
 make -f Makefile.gwdg
 cd ..
 ```
-5. Update file path of TEJAAS executable in job submission file located in `devtools/test.jobsub`
-6. Submit job
+6. Update file path of TEJAAS executable in job submission file located in `devtools/test.jobsub`
+7. Submit job
 ```
 cd devtools
 bsub < test.jobsub
 ```
-7. (Optional) If you are using interactive node, you can submit the job directly using
+8. (Optional) If you are using interactive node, you can submit the job directly using
 ```
 EXPRFILE="/scratch/sbanerj/trans-eQTL/data/GTEx_wholeBlood_Normalzed_NoPEER_lmcorrected.txt"
 mpirun -n 8 bin/tejaas --gx ${EXPRFILE} --simulate --test --method rr --null maf
