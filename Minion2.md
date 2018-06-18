@@ -1,7 +1,20 @@
+1. Load the modules
+```
+module load gcc/7.2.0
+module load intel/mkl/64/2018/1.163
+module load openmpi/gcc720/3.1.0
+```
+2. Fix your paths and run simulation
+```
+TEJAAS="${HOME}/trans-eQTL/tejaas/bin/tejaas"
+EXPRFILE="${HOME}/trans-eQTL/gtex/GTEx_wholeBlood_Normalzed_NoPEER_lmcorrected.txt"
+mpirun -n 30 tejaas/bin/tejaas --gx ${EXPRFILE} --simulate --test --method rr --null perm --simparams 0.1 0.1 1000
+```
+
+## Note ## 
+Conda could not link mpi4py to the openmpi module. Hence, I had to install it using pip.
 ```
 conda remove mpich2 mpi4py
 module load gcc/7.2.0 intel/mkl/64/2018/1.163 openmpi/gcc720/3.1.0
 pip install --user mpi4py
-EXPRFILE="gtex/GTEx_wholeBlood_Normalzed_NoPEER_lmcorrected.txt"
-mpirun -n 30 tejaas/bin/tejaas --gx ${EXPRFILE} --simulate --test --method rr --null perm --simparams 0.1 0.1 1000
 ```
