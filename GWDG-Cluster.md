@@ -37,5 +37,5 @@ bsub < test.jobsub
 8. (Optional) If you are using interactive node, you can submit the job directly using
 ```
 EXPRFILE="/scratch/sbanerj/trans-eQTL/data/GTEx_wholeBlood_Normalzed_NoPEER_lmcorrected.txt"
-mpirun -n 8 bin/tejaas --gx ${EXPRFILE} --simulate --test --method rr --null maf
+mpirun -n 8 bin/tejaas --gx ${EXPRFILE} --method rr --null maf --simulate --simparams 0.1 0.9 1000 0 0.001
 ```
