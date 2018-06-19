@@ -8,7 +8,7 @@ module load openmpi/gcc720/3.1.0
 ```
 TEJAAS="${HOME}/trans-eQTL/tejaas/bin/tejaas"
 EXPRFILE="${HOME}/trans-eQTL/gtex/GTEx_wholeBlood_Normalzed_NoPEER_lmcorrected.txt"
-mpirun -n 30 tejaas/bin/tejaas --gx ${EXPRFILE} --simulate --method rr --null perm --simparams 0.1 0.1 1000 0 0.001
+mpirun -n 30 tejaas/bin/tejaas --gx ${EXPRFILE} --simulate --method rr --null perm --simparams 0.1 0.1 1000 0 0.001 --test
 ```
 
 ## Note ## 
