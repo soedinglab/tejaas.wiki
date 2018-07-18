@@ -32,15 +32,30 @@ For quick run, use
 ```
 ./valgrind_cjpa
 ```
-2. The file `crevreg.c` uses the libraries `svd.h`, `utils.h` and `reverse_regression.h`. The file can be compiled either using MKL:
+2. The file `crevreg.c` uses the libraries `svd.h`, `utils.h` and `reverse_regression.h`. For quick run, use:
+```
+./valgrind_crevreg {option} ## option can be MKL or BLAS
+```
+The above script copies the prerequisites in the present directory:
+```
+cp ../../lib/reverse_regression.c reverse_regression.h
+cp ../../lib/svd.h svd.h
+cp ../../lib/utils.h utils.h
+cp -r ../../lib/dcdflib ./
+```
+The file can be compiled either using MKL:
 ```
 gcc -L${MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_intel_ilp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl -std=c99 -DMKL_ILP64 -m64 -I${MKLROOT}/include crevreg.c -o crevreg
 ```
 or LAPACKE:
 ```
-gcc crevreg.c -lm -llapacke -o crevreg
+gcc crevreg.c -lm -lblas -llapacke -o crevreg
 ```
 Finally run valgrind:
 ```
 valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose ./crevreg
+```
+and deletes the header files
+```
+rm -rf reverse_regression.h svd.h utils.h dcdflib
 ```
