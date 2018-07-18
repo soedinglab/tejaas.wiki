@@ -2,4 +2,5 @@
 * [Getting Started](https://github.com/soedinglab/tejaas/wiki/Getting-Started)
     * [GWDG Cluster](https://github.com/soedinglab/tejaas/wiki/GWDG-Cluster)
     * [Minion2](https://github.com/soedinglab/tejaas/wiki/Minion2)
+* [Running Valgrind](https://github.com/soedinglab/tejaas/wiki/How-to-run-Valgrind-on-the-C-libraries)
 * [How to Use](https://github.com/soedinglab/tejaas/wiki/How-to-Use)
