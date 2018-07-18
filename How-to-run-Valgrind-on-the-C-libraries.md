@@ -57,5 +57,5 @@ valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --verbose .
 ```
 and deletes the header files
 ```
-rm -rf reverse_regression.h svd.h utils.h dcdflib
+rm -rf reverse_regression.h svd.h utils.h dcdflib crevreg
 ```
