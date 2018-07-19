@@ -4,11 +4,15 @@ module load gcc/7.2.0
 module load intel/mkl/64/2018/1.163
 module load openmpi/gcc720/3.1.0
 ```
+2. Activate python environment
+```
+source activate py36
+```
 2. Fix your paths and run simulation
 ```
 TEJAAS="${HOME}/trans-eQTL/tejaas/bin/tejaas"
 EXPRFILE="${HOME}/trans-eQTL/gtex/GTEx_wholeBlood_Normalzed_NoPEER_lmcorrected.txt"
-mpirun -n 30 tejaas/bin/tejaas --gx ${EXPRFILE} --simulate --method rr --null perm --simparams 0.1 0.1 1000 0 0.001 --test
+mpirun -n 30 ${TEJAAS} --gx ${EXPRFILE} --simulate --method rr --null perm --simparams 0.1 0.1 1000 0 0.001 --test
 ```
 
 ## Note ## 
