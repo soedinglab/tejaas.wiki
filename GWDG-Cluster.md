@@ -20,6 +20,7 @@ conda install mpi4py
 4. Install other required packages.
 ```
 conda install numpy scipy sqlite
+pip install pygtrie
 ```
 5. Compile the `C` libraries.
 ```
