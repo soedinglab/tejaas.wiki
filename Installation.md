@@ -17,9 +17,13 @@ To install Tejaas, you will need to have the following software on your computer
 1. [Python](http://python.org/) (version 3.6 or greater).
 2. Intel MKL library
 3. any flavor of MPI linked to the Intel MKL library (e.g. OpenMPI)
-4. Several Python modules 
-- mpi4py linked to MPI and MKL
-- 
+4. Several Python modules, namely
+  - [NumPy](http://www.numpy.org/) / array operations
+  - [SciPy](https://www.scipy.org/) / optimization and other special functions
+  - [statsmodel](http://www.statsmodels.org/stable/index.html) / used for ECDF calculation in JPA-score
+  - [Pygtrie](https://pypi.org/project/pygtrie/) / used for reading MAF file in RR-score / maf null
+  - [mpi4py](https://mpi4py.readthedocs.io/en/stable/) / linked to MPI and MKL for python parallelization
+  - [scikit-learn](https://scikit-learn.org/stable/index.html) / used for PCA decomposition in KNN correction
 
 Installing Tejaas requires setting up your computing environment to ensure that these components can communicate with each other. We will explain how to do this in the steps below.
 
