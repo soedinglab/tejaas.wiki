@@ -33,7 +33,7 @@ To use Tejaas, you must have Python version 3.6 or greater. There are several wa
 
 **Our recommendation:** Install Python via a [conda](https://conda.io/docs)-based package manager such as [Miniconda](https://conda.io/miniconda.html) or [Anaconda](https://anaconda.org/). If you are starting from scratch, we recommend [Miniconda](https://conda.io/miniconda.html). 
 
-** Other options:** Tejaas will also work with standalone distributions of Python (e.g., downloaded from [Python.org](https://www.python.org/)), and the instructions below should work regardless of how Python is installed on your computer. 
+**Other options:** Tejaas will also work with standalone distributions of Python (e.g., downloaded from [Python.org](https://www.python.org/)), and the instructions below should work regardless of how Python is installed on your computer. 
 
 ## 2. Check your Python installation
 
