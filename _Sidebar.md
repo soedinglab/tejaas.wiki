@@ -2,7 +2,7 @@
 * [Home](https://github.com/soedinglab/tejaas/wiki)
 * [Installation](https://github.com/soedinglab/tejaas/wiki/Installation)
 * [FAQ](https://github.com/soedinglab/tejaas/wiki/FAQ)
-* [Reference Manual] (https://github.com/soedinglab/tejaas/wiki/Reference-manual)
+* [Reference Manual](https://github.com/soedinglab/tejaas/wiki/Reference-manual)
 
 ## User Guide
 ### Tutorials
