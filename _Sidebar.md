@@ -6,7 +6,8 @@
 
 ## User Guide
 ### Tutorials
-  * [How to set up Tejaas on a SLURM Cluster](https://github.com/soedinglab/tejaas/wiki/GWDG-Cluster)
+  * [How to set up Tejaas on a SLURM Cluster](https://github.com/soedinglab/tejaas/wiki/SLURM-Cluster)
+  * [How to set up Tejaas on the GWDG Cluster](https://github.com/soedinglab/tejaas/wiki/GWDG-Cluster)
   * [How to set up Tejaas on a remote computer](https://github.com/soedinglab/tejaas/wiki/Minion2)
 ### Examples
 
