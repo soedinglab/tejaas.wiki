@@ -7,7 +7,7 @@ Here are the two files you will need ( [bash script file](https://github.com/soe
 
 We will create a small pipeline for running Tejaas genome-wide, parallelizing each chromosome in chunks to run on a SLURM array job. For that, we will need the following:
 
-1. Create a file and define the path to your important files, i.e genotype, expression and gencode files.
+1. Create a file named `run_slurm_array.sh` and define the path to your important files, i.e genotype, expression and gencode files.
 ```
 #!/bin/bash
 
@@ -139,3 +139,10 @@ sbatch --array=0-${NJOBS}%20 ${jobname}.slurm
 ```
 
 This last line will send your job array to the SLURM queue. Notice we put `%20` to limit the number of simultaneous jobs to run to 20.
+
+6. Finally, let's give execution permissions to our script and run it.
+ 
+```
+chmod +x run_slurm_array.sh
+./run_slurm_array.sh
+```
