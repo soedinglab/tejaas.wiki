@@ -1,7 +1,7 @@
 The following instructions assume that you have a working version of Tejaas installed in your `$HOME` directory. See [Installation instructions](https://github.com/soedinglab/tejaas/wiki/Installation)
 
 TL;DR:
-Here are the [bash script file](https://github.com/soedinglab/tejaas/wiki/run_slurm_array.sh) and [template SLURM file](https://github.com/soedinglab/tejaas/wiki/tejaas_array.slurm) to run tejaas on a SLURM cluster.
+Here are the two files you will need ( [bash script file](https://github.com/soedinglab/tejaas/wiki/run_slurm_array.sh) and [template SLURM file](https://github.com/soedinglab/tejaas/wiki/tejaas_array.slurm) ) to run tejaas on a SLURM cluster.
 
 We will create a small pipeline for running Tejaas genome-wide, parallelizing each chromosome in chunks to run on a SLURM array job. For that, we will need the following:
 
