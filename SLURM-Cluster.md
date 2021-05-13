@@ -1,5 +1,8 @@
 The following instructions assume that you have a working version of Tejaas installed in your `$HOME` directory. See [Installation instructions](https://github.com/soedinglab/tejaas/wiki/Installation)
 
+TL;DR:
+Here are the [bash script file](https://github.com/soedinglab/tejaas/wiki/run_slurm_array.sh) and [template SLURM file](https://github.com/soedinglab/tejaas/wiki/tejaas_array.slurm) to run tejaas on a SLURM cluster.
+
 We will create a small pipeline for running Tejaas genome-wide, parallelizing each chromosome in chunks to run on a SLURM array job. For that, we will need the following:
 
 1. Create a file and define the path to your important files, i.e genotype, expression and gencode files.
@@ -41,6 +44,8 @@ NJOBS=$(echo $(( NTOT/NMAX )))
 
 4. Create a new separate template file for the slurm batch job and save it as `tejaas_array.slurm`. In this way, you will only need to replace a few strings with your data on it and run the batch job with `sbatch`. Here is a basic template:
 
+Define parameters for the slurm queue
+
 ```
 #!/bin/sh
 #SBATCH -p medium  #<--- replace with your partition name
@@ -52,7 +57,10 @@ NJOBS=$(echo $(( NTOT/NMAX )))
 #SBATCH -e _JOB_NAME.err
 
 # Remember to load all the libraries and modules here such as intel compilers and intel MKL and MPI libraries for Tejaas to work
+```
 
+Calculate the SNP chunks to use
+```
 # Here we pass the information about how many SNPs per job and how many SNPs in total. This is how each job inside the job array will know which chunk of SNPs to use
 NMAX=_NUM_MAX_
 NTOT=_NUM_TOT_
@@ -62,7 +70,11 @@ if [ $endsnp -gt $NTOT ]; then
     endsnp=${NTOT}
 fi
 INCSTRNG="${startsnp}:${endsnp}"
+```
+The variable `SLURM_ARRAY_TASK_ID` is an internal SLURM variable that counts the number of jobs in the job array. It will take integer values from 0 until `NJOBS`. 
 
+Input parameters for Tejaas and run it with mpi
+```
 # Other Tejaas parameters
 RUN_PATH=_TJS_BINR
 GENOFILE=_GT_FILE_
@@ -93,7 +105,6 @@ mpirun -n 8 ${RUN_PATH} --vcf          ${GENOFILE} \
                         --cismask
 
 ```
-The variable `SLURM_ARRAY_TASK_ID` is an internal SLURM variable that counts the number of jobs in the job array. It will take integer values from 0 until `NJOBS`. 
 
 5. Now, let's go back to the file from `3.` and complete our submission script. Define where the output should go and replace all the data into the template file
 
