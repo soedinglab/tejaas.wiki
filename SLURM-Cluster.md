@@ -9,6 +9,8 @@ We will create a small pipeline for running Tejaas genome-wide, parallelizing ea
 
 1. Create a file and define the path to your important files, i.e genotype, expression and gencode files.
 ```
+#!/bin/bash
+
 GENOFILE="/path/to/data/CHR1.vcf.gz"
 EXPRFILE="/path/to/data/expression.txt"
 GENEINFO=/path/to/data/gencode.v26.annotation.gtf.gz
