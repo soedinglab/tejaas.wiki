@@ -16,6 +16,10 @@ SNPTHRES=0.00000005
 GENTHRES=0.01
 SBETA=0.1
 ```
+Keep in mind that Tejaas will not work on covariate corrected expression and/or PEER corrected expression. Expression data that has been corrected using linear model regression will make some singular values of the expression matrix equal to zero, breaking the model assumptions. Nonetheless, Tejaas incorporates KNN correction for finding trans-eQTLs. If you would like to use your linear covariate corrected expression data, Tejaas can use it on a separate step for finding the trans-eQTL target genes. You can include it as a separate file.
+```
+EXPR_CORR="/path/to/data/expression_linear_corrected.txt"
+```
 
 2. Here we assume you have one vcf.gz file per chromosome. If you have one big VCF, omit this. Create a file with number of SNPs per chromosome like this. You only need to do this once.
 ```
@@ -89,6 +93,7 @@ mpirun -n 8 ${RUN_PATH} --vcf          ${GENOFILE} \
                         --cismask
 
 ```
+The variable `SLURM_ARRAY_TASK_ID` is an internal SLURM variable that counts the number of jobs in the job array. It will take integer values from 0 until `NJOBS`. 
 
 5. Now, let's go back to the file from `3.` and complete our submission script. Define where the output should go and replace all the data into the template file
 
@@ -99,19 +104,23 @@ OUTPREFIX="${OUTDIR}/chunk"
 
 # create the job submission file
 sed "s|_JOB_NAME|${JOBPREFIX}|g;
-     s|_TJS_BINR|${tejaas}|g;
-     s|_GT_FILE_|${genotype}|g;
-     s|_SAM_FILE|${sample}|g;
-     s|_EXPR_FL_|${expression}|g;
-     s|_GEN_POSF|${geneinfo}|g;
-     s|_TJ_METHD|${method}|g;
-     s|_NULL_MDL|${null}|g;
+     s|_TJS_BINR|${TEJAAS_BIN}|g;
+     s|_GT_FILE_|${GENOFILE}|g;
+     s|_EXPR_FL_|${EXPRFILE}|g;
+     s|_GEN_POSF|${GENEINFO}|g;
+     s|_TJ_METHD|${TJMETHOD}|g;
+     s|_NULL_MDL|${NULLMODL}|g;
      s|_OUT_PRFX|${OUTPREFIX}|g;
-     s|_NUM_TOT_|${ntot}|g;
-     s|_NUM_MAX_|${nmax}|g;
-     s|_SNP_CUT_|${snpthres}|g;
-     s|_GEN_CUT_|${genethres}|g;
-     s|_SIG_BETA|${sbeta}|g;
-     s|_CHRM_NUM|${chrm}|g;
+     s|_NUM_TOT_|${NTOT}|g;
+     s|_NUM_MAX_|${NMAX}|g;
+     s|_SNP_CUT_|${SNPTHRES}|g;
+     s|_GEN_CUT_|${GENTHRES}|g;
+     s|_SIG_BETA|${SBETA}|g;
+     s|_CHRM_NUM|${CHRM}|g;
+     s|_EXPRCORR_|${EXPR_CORR}|g;
      " tejaas_array.slurm > ${jobname}.slurm
 
+sbatch --array=0-${NJOBS}%20 ${jobname}.slurm
+```
+
+This last line will send your job array to the SLURM queue. Notice we put `%20` to limit the number of simultaneous jobs to run to 20.
