@@ -104,9 +104,11 @@ cd tejaas/example/
 ```
 ./run_example.sh <outdir> <ncpu>
 ```
-For example, a valid command will be: `./run_example.sh . 2`. Open the file `run_example.sh` to get an illustration of using Tejaas from command line.
+For example, a valid command will be: `./run_example.sh . 2`. Open the file `run_example.sh` to get an illustration of using Tejaas from command line. The script downloads some example input files in `<outdir>/data` and runs Tejaas on `<ncpu>` cores. The output is created in `<outdir>/data`.
+
 - If the example runs successfully, the output can be checked with the provided results
 ```
 python compare_with_gold.py
 ```
-**To rerun the example, the output directory named `data` has to be deleted**.
+This checks if the output matches with the results provided in the `example/gold` subdirectory.
+Note: **To rerun the example, the output directory named `example/data` has to be deleted**.
