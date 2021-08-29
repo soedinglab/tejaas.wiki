@@ -54,12 +54,30 @@ If the reported Python version is or greater than 3.6.0 and `pip` is reported to
 
 If you already have an old version of Miniconda or Anaconda installed, but you do not have Python >= 3.6, see [here](https://github.com/soedinglab/tejaas/wiki/faq#installation-troubleshoot) for advice on how to proceed.
 
+## 3. MPI interface
+Tejaas uses MPI interface for parallel computation. If you are trying out Tejaas in your local computer, you can install [OpenMPI]() following the [build instructions](https://www.open-mpi.org/faq/?category=building). OpenMPI is generally provided in most remote servers. The command to load the module will be different on different systems. For example, at the GWDG server at MPIBPC, it can be loaded using
+```
+module load openmpi
+```
+Please contact the system administrator if you are having trouble using OpenMPI.
+
 ## 3. Install dependencies
 
-We need the dependencies in the newly created environment.
+We activate the newly created environment, and install the required dependencies
 ```
 conda activate py39
-conda install numpy scipy scikit-learn
+conda install numpy scipy scikit-learn statsmodels
 ```
-The functions in `numpy` and `scipy` requires linear algebra routines. By default, MKL is installed by `conda`. If you want to use OpenBLAS for the linear algebra routines, you can use `conda install "libblas=*=*openblas" numpy scipy scikit-learn`, but it is not recommended.
+The functions in `numpy` and `scipy` requires linear algebra routines. By default, MKL is installed by `conda`. If you want to use OpenBLAS for the linear algebra routines, you can use `conda install "libblas=*=*openblas" numpy scipy scikit-learn statsmodels`, but it is not recommended.
 **Tejaas will automatically use whichever linear algebra routine is used by `numpy`**.
+
+Pygtrie is not provided by Miniconda and has to be installed using `pip`:
+```
+pip install pygtrie
+```
+
+We recommend installing the latest `mpi4py` package from `conda-forge` repository:
+```
+conda install -c conda-forge mpi4py
+```
+Some users have reported problems using the default `mpi4py` package from conda. 
