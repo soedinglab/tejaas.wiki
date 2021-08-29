@@ -27,6 +27,7 @@ To install Tejaas, you will need to have the following software on your computer
 
 Installing Tejaas requires setting up your computing environment to ensure that these components can communicate with each other. We will explain how to do this in the steps below.
 
+
 ## 1. Install python >= 3.6
 
 To use Tejaas, you must have Python version 3.6 or greater. There are several ways you can install Python >= 3.6.
@@ -59,10 +60,11 @@ Tejaas uses MPI interface for parallel computation. If you are trying out Tejaas
 ```
 module load openmpi
 ```
-Please contact the system administrator if you are having trouble using OpenMPI.
+Please contact the system administrator if you are having trouble using OpenMPI. 
 
 ## 3. Install dependencies
 
+### 3a. numpy, scipy, scikit-learn, statsmodels
 We activate the newly created environment, and install the required dependencies
 ```
 conda activate py39
@@ -71,13 +73,40 @@ conda install numpy scipy scikit-learn statsmodels
 The functions in `numpy` and `scipy` requires linear algebra routines. By default, MKL is installed by `conda`. If you want to use OpenBLAS for the linear algebra routines, you can use `conda install "libblas=*=*openblas" numpy scipy scikit-learn statsmodels`, but it is not recommended.
 **Tejaas will automatically use whichever linear algebra routine is used by `numpy`**.
 
-Pygtrie is not provided by Miniconda and has to be installed using `pip`:
+### 3b. mpi4py
+
+The `mpi4py` installation requires proper links to the MPI library of the system.
+We recommend installing the latest `mpi4py` package from the [PyPI repository](https://pypi.org/project/mpi4py/) using `pip`,
+because this will build the package from the source code using the MPI library of your system,
+and ensure that the correct libraries of the system is linked.
 ```
-pip install pygtrie
+pip install mpi4py
 ```
 
-We recommend installing the latest `mpi4py` package from `conda-forge` repository:
+Often the MPI libraries are in non-default location, and hence building from the wheel using `conda` can lead to errors later while using `mpi4py`.
+Some users have also reported problems using the [Anaconda repository](https://anaconda.org/main/mpi4py). 
+
+## 4. Install Tejaas
+
+Finally, we can install Tejaas using:
 ```
-conda install -c conda-forge mpi4py
+pip install tejaas
 ```
-Some users have reported problems using the default `mpi4py` package from conda. 
+
+5. Check your installation
+To check if the installation was successful, you can run the minimum working example (MWE) provided in the `example` subdirectory of [Tejaas source code](https://github.com/soedinglab/tejaas). 
+- Clone the repository and change to the `tejaas/example` subdirectory.
+```
+git clone git@github.com:soedinglab/tejaas.git
+cd tejaas/example/
+```
+- Run the MWE bash script, which takes two arguments: (1) output directory and (2) number of CPUs used by `mpirun`.
+```
+./run_example.sh <outdir> <ncpu>
+```
+For example, a valid command will be: `./run_example.sh . 2`. Open the file `run_example.sh` to get an illustration of using Tejaas from command line.
+- If the example runs successfully, the output can be checked with the provided results
+```
+python compare_with_gold.py
+```
+**To rerun the example, the output directory named `data` has to be deleted**.
