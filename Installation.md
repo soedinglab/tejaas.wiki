@@ -31,7 +31,13 @@ Installing Tejaas requires setting up your computing environment to ensure that 
 
 To use Tejaas, you must have Python version 3.6 or greater. There are several ways you can install Python >= 3.6.
 
-**Our recommendation:** Install Python via a [conda](https://conda.io/docs)-based package manager such as [Miniconda](https://conda.io/miniconda.html) or [Anaconda](https://anaconda.org/). If you are starting from scratch, we recommend [Miniconda](https://conda.io/miniconda.html). 
+**Our recommendation:** Install Python via a [conda](https://conda.io/docs)-based package manager such as [Miniconda](https://conda.io/miniconda.html) or [Anaconda](https://anaconda.org/). If you are starting from scratch, we recommend [Miniconda](https://conda.io/miniconda.html) and follow the [installation instructions](https://conda.io/projects/conda/en/latest/user-guide/install/index.html).
+
+Once Miniconda is installed, you can create a Python environment using:
+```
+conda create -n py39 python=3.9
+conda activate py39
+```
 
 **Other options:** Tejaas will also work with standalone distributions of Python (e.g., downloaded from [Python.org](https://www.python.org/)), and the instructions below should work regardless of how Python is installed on your computer. 
 
@@ -47,3 +53,13 @@ If the reported Python version is or greater than 3.6.0 and `pip` is reported to
 **Important:** *In the instructions below, we assume your Python 3.6+ executable is `python`, and your pip (python 3.6+) executable is `pip`. However, you might need to replace `python` with `python3` and `pip` with `pip3`.*
 
 If you already have an old version of Miniconda or Anaconda installed, but you do not have Python >= 3.6, see [here](https://github.com/soedinglab/tejaas/wiki/faq#installation-troubleshoot) for advice on how to proceed.
+
+## 3. Install dependencies
+
+We need the dependencies in the newly created environment.
+```
+conda activate py39
+conda install numpy scipy scikit-learn
+```
+The functions in `numpy` and `scipy` requires linear algebra routines. By default, MKL is installed by `conda`. If you want to use OpenBLAS for the linear algebra routines, you can use `conda install "libblas=*=*openblas" numpy scipy scikit-learn`, but it is not recommended.
+**Tejaas will automatically use whichever linear algebra routine is used by `numpy`**.
