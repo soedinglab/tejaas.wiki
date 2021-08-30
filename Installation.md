@@ -36,7 +36,7 @@ To use Tejaas, you must have Python version 3.6 or greater. There are several wa
 
 **Our recommendation:** Install Python via a [conda](https://conda.io/docs)-based package manager such as [Miniconda](https://conda.io/miniconda.html) or [Anaconda](https://anaconda.org/). If you are starting from scratch, we recommend [Miniconda](https://conda.io/miniconda.html) and follow the [installation instructions](https://conda.io/projects/conda/en/latest/user-guide/install/index.html).
 
-Once Miniconda is installed, you can create a Python environment using:
+Once Miniconda is installed, you can create a Python 3.9 environment using:
 ```
 conda create -n py39 python=3.9
 conda activate py39
@@ -46,16 +46,18 @@ conda activate py39
 
 ## 2. Check your Python installation
 
-Tejaas is distributed via [pypi](https://pypi.python.org/pypi/tejaas). The simplest way to install a Python module from pypi is with `pip`. [All recent Python versions are by default bundled with pip](https://pip.pypa.io/en/stable/installing). Before running `pip`, check that you are running the version bundled with Python >= 3.6:
+Tejaas is distributed via [PyPI](https://pypi.python.org/pypi/tejaas). The simplest way to install a Python module from PyPI is with `pip` (see [documentation](https://pip.pypa.io/en/stable/installation/)). Before running `pip`, check that you are running the version bundled with Python >= 3.6:
 ```
 python --version
 pip --version
 ```
-If the reported Python version is or greater than 3.6.0 and `pip` is reported to come from that version (eg. `pip 9.0.1 from /path/to/python (python 3.6)`), then you are ready for the next step.
+If the reported Python version is or greater than 3.6.0 and `pip` is reported to come from that version (eg. `pip 21.2.4 from /path/to/python (python 3.9)`), then you are ready for the next step.
 
 **Important:** *In the instructions below, we assume your Python 3.6+ executable is `python`, and your pip (python 3.6+) executable is `pip`. However, you might need to replace `python` with `python3` and `pip` with `pip3`.*
 
+<!--
 If you already have an old version of Miniconda or Anaconda installed, but you do not have Python >= 3.6, see [here](https://github.com/soedinglab/tejaas/wiki/faq#installation-troubleshoot) for advice on how to proceed.
+-->
 
 ## 3. MPI interface
 Tejaas uses MPI interface for parallel computation. If you are trying out Tejaas in your local computer, you can install [OpenMPI]() following the [build instructions](https://www.open-mpi.org/faq/?category=building). OpenMPI is generally provided in most remote servers. The command to load the module will be different on different systems. For example, at the GWDG server at MPIBPC, it can be loaded using
