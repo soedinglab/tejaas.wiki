@@ -1,6 +1,8 @@
 # Tejaas Installation Guide
 
+<!--
 If you encounter a problem during the installation procedure, please see the Troubleshooting Installation section in the FAQ for a possible solution.
+-->
 
 ## Quick start
 
