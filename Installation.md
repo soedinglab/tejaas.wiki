@@ -66,13 +66,17 @@ module load openmpi
 ```
 Please contact the system administrator if you are having trouble using OpenMPI. 
 
-## 3. Install dependencies
+## 4. Install dependencies
 
-### 3a. numpy, scipy, scikit-learn, statsmodels
-We activate the newly created environment, and install the required dependencies
+### 3a. NumPy
+NumPy is the fundamental package for scientific computing in Python
+and uses linear algebra routines (e.g. MKL, OpenBLAS, etc.).
+The core of Tejaas is written in C which is compiled using the same linear algebra routines as used by NumPy. 
+Hence, we recommend installing NumPy using the fastest available linear algebra routine for your system.
+In a conda environment, MKL is used by default
 ```
 conda activate py39
-conda install numpy scipy scikit-learn statsmodels
+conda install numpy
 ```
 The functions in `numpy` and `scipy` requires linear algebra routines. By default, MKL is installed by `conda`. If you want to use OpenBLAS for the linear algebra routines, you can use `conda install "libblas=*=*openblas" numpy scipy scikit-learn statsmodels`, but it is not recommended.
 **Tejaas will automatically use whichever linear algebra routine is used by `numpy`**.
