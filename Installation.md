@@ -8,11 +8,9 @@ If you encounter a problem during the installation procedure, please see the Tro
 
 Tejaas is distributed via [PyPI](https://pypi.python.org/pypi/tejaas). The simplest way to install a Python module from PyPI is with `pip`:
 ```
-conda install numpy
-pip install mpi4py
 pip install tejaas
 ```
-but the work environment requires installing several components as discussed below.
+This will install Tejaas along with all the dependencies. However, we recommend installing the dependencies separately (for easy maintenance).
 
 ## Overview of Tejaas dependencies
 
