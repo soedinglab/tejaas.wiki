@@ -6,8 +6,10 @@ If you encounter a problem during the installation procedure, please see the Tro
 
 ## Quick start
 
-Tejaas is distributed via [pypi](https://pypi.python.org/pypi/tejaas). The simplest way to install a Python module from pypi is with `pip`:
+Tejaas is distributed via [PyPI](https://pypi.python.org/pypi/tejaas). The simplest way to install a Python module from PyPI is with `pip`:
 ```
+conda install numpy
+pip install mpi4py
 pip install tejaas
 ```
 but the work environment requires installing several components as discussed below.
@@ -19,7 +21,7 @@ To install Tejaas, you will need to have the following software on your computer
 1. [Python](http://python.org/) (version 3.6 or greater).
 2. Intel MKL library
 3. any flavor of MPI linked to the Intel MKL library (e.g. OpenMPI)
-4. Several Python modules, namely
+4. Some Python packages, namely
   - [NumPy](http://www.numpy.org/) / array operations
   - [SciPy](https://www.scipy.org/) / optimization and other special functions
   - [statsmodel](http://www.statsmodels.org/stable/index.html) / used for ECDF calculation in JPA-score
