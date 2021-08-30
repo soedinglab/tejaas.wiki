@@ -10,7 +10,7 @@ Tejaas is distributed via [PyPI](https://pypi.python.org/pypi/tejaas). The simpl
 ```
 pip install tejaas
 ```
-This will install Tejaas along with all the dependencies. However, we recommend installing the dependencies separately (for easy maintenance).
+This will install Tejaas along with all the dependencies. However, we recommend installing `numpy` and `mpi4py` Python packages before installing Tejaas, to ensure proper linking to linear algebra routines (e.g. MKL, OpenBLAS, etc) and MPI interface (e.g. OpenMPI, MPICH, etc) of the system.
 
 ## Overview of Tejaas dependencies
 
