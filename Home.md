@@ -8,7 +8,7 @@ Tejaas is implemented in Python 3 and C++. The software is released under the GN
 
 If you are new to Tejaas, we recommend taking a look at the introductory Tejaas tutorial. This tutorial gives an overview of  the main features of Tejaas, and illustrates how Tejaas can be used to quickly perform a trans-eQTL association analysis.
 
-If you would like to try Tejaas for yourself, follow the installation instructions to download and set up Tejaas on your computer. Then return to the introductory tutorial and try implementing the example on your computer.
+If you would like to try Tejaas for yourself, follow the [installation instructions](https://github.com/soedinglab/tejaas/wiki/Installation) to download and set up Tejaas on your computer. Then return to the introductory tutorial and try implementing the example on your computer.
 
 If you would like to use Tejaas for your project, we provide: 
 
