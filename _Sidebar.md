@@ -13,4 +13,4 @@
 
 ## Developer Guide
 * [Running Valgrind](https://github.com/soedinglab/tejaas/wiki/How-to-run-Valgrind-on-the-C-libraries)
-* [Releasing on PyPI](https://github.com/soedinglab/tejaas/wiki/How-to-Use)
+* [Releasing on PyPI](https://github.com/soedinglab/tejaas/wiki/Releasing-on-PyPI)
