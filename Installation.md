@@ -68,22 +68,28 @@ Please contact the system administrator if you are having trouble using OpenMPI.
 
 ## 4. Install dependencies
 
-### 3a. NumPy
-NumPy is the fundamental package for scientific computing in Python
+### 4a. NumPy
+[NumPy](https://numpy.org/install/) is the fundamental package for scientific computing in Python
 and uses linear algebra routines (e.g. MKL, OpenBLAS, etc.).
 The core of Tejaas is written in C which is compiled using the same linear algebra routines as used by NumPy. 
 Hence, we recommend installing NumPy using the fastest available linear algebra routine for your system.
-In a conda environment, MKL is used by default
+In the conda defaults channel, NumPy is built against Intel MKL. 
+MKL is a separate package that will be installed in the users' environment when they install NumPy..
 ```
 conda activate py39
 conda install numpy
 ```
-The functions in `numpy` and `scipy` requires linear algebra routines. By default, MKL is installed by `conda`. If you want to use OpenBLAS for the linear algebra routines, you can use `conda install "libblas=*=*openblas" numpy scipy scikit-learn statsmodels`, but it is not recommended.
-**Tejaas will automatically use whichever linear algebra routine is used by `numpy`**.
+If you want to use OpenBLAS for the linear algebra routines, you can use `conda install "libblas=*=*openblas" numpy`.
 
-### 3b. mpi4py
+If you want to use some other optimized linear algebra routines of your system, you have to install NumPy from source code; refer to [installation instructions](https://numpy.org/install/)
 
-The `mpi4py` installation requires proper links to the MPI library of the system.
+**Note:** The NumPy wheels on PyPI, which is what pip installs, are built with OpenBLAS. The OpenBLAS libraries are included in the wheel. 
+This makes the wheel larger, and if a user installs (for example) SciPy as well, they will now have two copies of OpenBLAS on disk. In the conda-forge channel, NumPy is built against a dummy ``BLAS'' package. When a user installs NumPy from conda-forge, that BLAS package then gets installed together with the actual library - this defaults to OpenBLAS, but it can also be MKL (from the defaults channel), or even BLIS or reference BLAS.
+
+### 4b. MPI4Py
+[MPI4Py] provides Python bindings for the Message Passing Interface (MPI) standard, 
+allowing Python applications to exploit multiple processors on workstations, clusters and supercomputers.
+The mpi4py installation requires proper links to the MPI library of the system.
 We recommend installing the latest `mpi4py` package from the [PyPI repository](https://pypi.org/project/mpi4py/) using `pip`,
 because this will build the package from the source code using the MPI library of your system,
 and ensure that the correct libraries of the system is linked.
@@ -91,8 +97,22 @@ and ensure that the correct libraries of the system is linked.
 pip install mpi4py
 ```
 
-Often the MPI libraries are in non-default location, and hence building from the wheel using `conda` can lead to errors later while using `mpi4py`.
-Some users have also reported problems using the [Anaconda repository](https://anaconda.org/main/mpi4py). 
+Often the MPI libraries are not in default locations, 
+and hence building from the wheel using `conda` can lead to errors later while using `mpi4py`.
+
+### 4c. Other dependencies
+Although all dependencies will be automatically installed, you may want to install the dependencies separately 
+for a better control of your Python environment. 
+```
+conda install scipy scikit-learn statsmodels
+```
+If you want to use OpenBLAS for linear algebra routines, you can use `conda install "libblas=*=*openblas" scipy scikit-learn statsmodels`.
+
+
+
+
+
+
 
 ## 4. Install Tejaas
 
