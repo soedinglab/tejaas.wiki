@@ -141,7 +141,7 @@ python compare_with_gold.py --outdir <outdir>
 ```
 This checks if the output matches with the results provided in the `example/gold` subdirectory. 
 This Python snippet code needs to be executed from `tejaas/example` directory.
-By default, the code looks for output in the current directory, that is `tejaas/example/data`.
 If you specify an output directory with the flag `--outdir <outdir>`,
 then the code will search for the output files within `<outdir>/data`. 
-If you specify 
+If you do not specify any output directory, then by default, 
+the code looks for output in the current directory, that is `tejaas/example/data`.
