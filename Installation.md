@@ -130,12 +130,18 @@ cd tejaas/example/
 ```
 The script downloads some example input files in `<outdir>/data` and runs Tejaas on `<ncpu>` cores. 
 The output is created in `<outdir>/data`.
+Note that the `data` subdirectory is automatically created within the `<outdir>` specified by the user.
 For example, a valid command will be: `./run_example.sh . 2`, where the output is created in `tejaas/example/data` 
 (`.` refers to the current directory) and the code is parallelized on 2 CPUs.
 You may also want to see the contents of `run_example.sh` to get an illustration of using Tejaas from command line. 
 
 - If the example runs successfully, the output can be checked with the provided results
 ```
-python compare_with_gold.py
+python compare_with_gold.py --outdir <outdir>
 ```
-This checks if the output matches with the results provided in the `example/gold` subdirectory.
+This checks if the output matches with the results provided in the `example/gold` subdirectory. 
+This Python snippet code needs to be executed from `tejaas/example` directory.
+By default, the code looks for output in the current directory, that is `tejaas/example/data`.
+If you specify an output directory with the flag `--outdir <outdir>`,
+then the code will search for the output files within `<outdir>/data`. 
+If you specify 
