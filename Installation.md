@@ -79,20 +79,21 @@ MKL is a separate package that will be installed in the users' environment when 
 conda activate py39
 conda install numpy
 ```
-If you want to use OpenBLAS for the linear algebra routines, you can use `conda install "libblas=*=*openblas" numpy`.
+To enforce NumPy to be built with OpenBLAS, you can use `conda install "libblas=*=*openblas" numpy`.
 
-If you want to use some other optimized linear algebra routines of your system, you have to install NumPy from source code; refer to [installation instructions](https://numpy.org/install/)
+If you want to use some other optimized linear algebra routines of your system, you have to install NumPy from source code; also refer to [installation instructions](https://numpy.org/install/)
 
 **Note:** The NumPy wheels on PyPI, which is what pip installs, are built with OpenBLAS. The OpenBLAS libraries are included in the wheel. 
-This makes the wheel larger, and if a user installs (for example) SciPy as well, they will now have two copies of OpenBLAS on disk. In the conda-forge channel, NumPy is built against a dummy ``BLAS'' package. When a user installs NumPy from conda-forge, that BLAS package then gets installed together with the actual library - this defaults to OpenBLAS, but it can also be MKL (from the defaults channel), or even BLIS or reference BLAS.
+This makes the wheel larger, and if a user installs SciPy also from PyPI, they will now have two copies of OpenBLAS on disk. In the conda-forge channel, NumPy is built against a dummy "BLAS" package. When a user installs NumPy from conda-forge, that BLAS package then gets installed together with the actual library - this defaults to OpenBLAS, but it can also be MKL (from the defaults channel), or even BLIS or reference BLAS.
 
 ### 4b. MPI4Py
-[MPI4Py] provides Python bindings for the Message Passing Interface (MPI) standard, 
+[MPI4Py](https://mpi4py.readthedocs.io/en/stable/) provides Python bindings for the Message Passing Interface (MPI) standard, 
 allowing Python applications to exploit multiple processors on workstations, clusters and supercomputers.
 The mpi4py installation requires proper links to the MPI library of the system.
-We recommend installing the latest `mpi4py` package from the [PyPI repository](https://pypi.org/project/mpi4py/) using `pip`,
-because this will build the package from the source code using the MPI library of your system,
-and ensure that the correct libraries of the system is linked.
+As of August 2021, the [mpi4py package in PyPI](https://pypi.org/project/mpi4py/) 
+is distributed using source code (instead of build wheels).
+Therefore, installing using `pip` will build the package from the source code using the MPI library of your system,
+and ensure that the correct libraries of the system are linked.
 ```
 pip install mpi4py
 ```
