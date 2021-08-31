@@ -111,10 +111,26 @@ To build these libraries with OpenBLAS, use `conda install "libblas=*=*openblas"
 
 ## 5. Install Tejaas
 
-Finally, install Tejaas using:
+Finally, you can install the latest stable version of Tejaas using
 ```
 pip install tejaas
 ```
+#### Development version for users
+If you want the latest development version from Github, you can install using
+```
+pip install git+https://github.com/soedinglab/tejaas.git
+```
+
+#### For developers
+If you want to make changes to the code for development, you can clone the repository and install Tejaas in editable mode from the local path
+```
+git clone git@github.com:soedinglab/tejaas.git
+cd tejaas
+pip install -e .
+```
+See [pip documentation](https://pip.pypa.io/en/stable/cli/pip_install/#install-editable) `-e` or `--editable` flag.
+Any changes to the Tejaas Python code will be available in real time. 
+For changes to the C code to take effect, it has to be reinstalled.
 
 ## 6. Check your Tejaas installation
 To check if the installation was successful, you can run the minimum working example (MWE) 
