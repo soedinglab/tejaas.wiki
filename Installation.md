@@ -107,23 +107,18 @@ for a better control of your Python environment.
 ```
 conda install scipy scikit-learn statsmodels
 ```
-If you want to use OpenBLAS for linear algebra routines, you can use `conda install "libblas=*=*openblas" scipy scikit-learn statsmodels`.
+To build these libraries with OpenBLAS, use `conda install "libblas=*=*openblas" scipy scikit-learn statsmodels`.
 
+## 5. Install Tejaas
 
-
-
-
-
-
-## 4. Install Tejaas
-
-Finally, we can install Tejaas using:
+Finally, install Tejaas using:
 ```
 pip install tejaas
 ```
 
 ## 5. Check your installation
-To check if the installation was successful, you can run the minimum working example (MWE) provided in the `example` subdirectory of [Tejaas source code](https://github.com/soedinglab/tejaas). 
+To check if the installation was successful, you can run the minimum working example (MWE) 
+provided in the `example` subdirectory of [Tejaas source code](https://github.com/soedinglab/tejaas). 
 - Clone the repository and change to the `tejaas/example` subdirectory.
 ```
 git clone git@github.com:soedinglab/tejaas.git
