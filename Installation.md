@@ -116,7 +116,7 @@ Finally, install Tejaas using:
 pip install tejaas
 ```
 
-## 5. Check your installation
+## 6. Check your Tejaas installation
 To check if the installation was successful, you can run the minimum working example (MWE) 
 provided in the `example` subdirectory of [Tejaas source code](https://github.com/soedinglab/tejaas). 
 - Clone the repository and change to the `tejaas/example` subdirectory.
