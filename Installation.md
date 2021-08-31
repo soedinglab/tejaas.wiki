@@ -128,7 +128,11 @@ cd tejaas/example/
 ```
 ./run_example.sh <outdir> <ncpu>
 ```
-For example, a valid command will be: `./run_example.sh . 2`. Open the file `run_example.sh` to get an illustration of using Tejaas from command line. The script downloads some example input files in `<outdir>/data` and runs Tejaas on `<ncpu>` cores. The output is created in `<outdir>/data`.
+The script downloads some example input files in `<outdir>/data` and runs Tejaas on `<ncpu>` cores. 
+The output is created in `<outdir>/data`.
+For example, a valid command will be: `./run_example.sh . 2`, where the output is created in `tejaas/example/data` 
+(`.` refers to the current directory) and the code is parallelized on 2 CPUs.
+You may also want to see the contents of `run_example.sh` to get an illustration of using Tejaas from command line. 
 
 - If the example runs successfully, the output can be checked with the provided results
 ```
