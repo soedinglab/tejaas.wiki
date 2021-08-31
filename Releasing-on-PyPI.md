@@ -1,6 +1,8 @@
 The Tejaas package is currently released on the PyPI account of Saikat Banerjee. 
 For updating the package, you will need the API token of this account
 with permissions to update the package.
+Before releasing any new version on PyPI, 
+you can check if it is working using TestPyPI (see below).
 
 **Currently, we do not upload the build wheels.**
 We only upload the `tejaas-x.x.x.tar.gz` file. 
