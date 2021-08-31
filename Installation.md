@@ -135,4 +135,3 @@ For example, a valid command will be: `./run_example.sh . 2`. Open the file `run
 python compare_with_gold.py
 ```
 This checks if the output matches with the results provided in the `example/gold` subdirectory.
-Note: **To rerun the example, the output directory named `example/data` has to be deleted**.
