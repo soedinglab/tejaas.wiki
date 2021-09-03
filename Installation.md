@@ -102,8 +102,9 @@ Often the MPI libraries are not in default locations,
 and hence building from the wheel using `conda` can lead to errors later while using `mpi4py`.
 
 ### 4c. Other dependencies
-Although all dependencies will be automatically installed, you may want to install the dependencies separately 
-for a better control of your Python environment. 
+All dependencies will be automatically installed.
+However, if you are using a package / environment manager like conda,
+you may want a better control of your Python environment by installing the dependencies separately.
 ```
 conda install scipy scikit-learn statsmodels
 ```
