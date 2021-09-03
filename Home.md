@@ -13,9 +13,9 @@ If you would like to try Tejaas for yourself, follow the [installation instructi
 If you would like to use Tejaas for your project, we provide: 
 
 - additional tutorials for setting up [Tejaas on SLURM cluster](https://github.com/soedinglab/tejaas/wiki/SLURM-Cluster)
-- notes on parameter choice
-- a FAQ page
-- a complete example illustrating how Tejaas can be used on the publicly available GEUVADIS data.
+- notes on parameter choice (in progress)
+- a FAQ page (in progress)
+- a complete example illustrating how Tejaas can be used on the publicly available GEUVADIS data. (in progress)
 
 # Help
 
