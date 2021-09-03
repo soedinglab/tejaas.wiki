@@ -129,7 +129,7 @@ git clone git@github.com:soedinglab/tejaas.git
 cd tejaas
 pip install -e .
 ```
-See [pip documentation](https://pip.pypa.io/en/stable/cli/pip_install/#install-editable) `-e` or `--editable` flag.
+See [pip documentation](https://pip.pypa.io/en/stable/cli/pip_install/#install-editable) for `-e` or `--editable` flag.
 Any changes to the Tejaas Python code will be available in real time. 
 For changes to the C code to take effect, it has to be reinstalled.
 
